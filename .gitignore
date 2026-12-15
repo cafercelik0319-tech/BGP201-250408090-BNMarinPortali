@@ -1,0 +1,32 @@
+# Bagimliliklar
+node_modules/
+
+# Gizli anahtarlar (yonerge 3.1: Firebase/API anahtarlari depoya yuklenmez)
+.env
+.env.*
+src/config/firebaseConfig.ts
+
+# React Native / Android
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/app/*.keystore
+*.keystore
+.gradle/
+build/
+*.apk
+*.aab
+
+# iOS
+ios/Pods/
+ios/build/
+
+# Metro / IDE / sistem
+.metro-health-check*
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+tsconfig.tsbuildinfo
