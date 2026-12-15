@@ -4,6 +4,7 @@ import TabIcon from '../components/TabIcon';
 import { COLORS } from '../constants/theme';
 import CatalogScreen from '../screens/CatalogScreen';
 import FuelScreen from '../screens/FuelScreen';
+import SeaScreen from '../screens/SeaScreen';
 import type { MainTabParamList } from './types';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
@@ -31,6 +32,14 @@ export default function TabNavigator() {
         options={{
           title: 'Yakıt',
           tabBarIcon: ({ focused }) => <TabIcon emoji="⛽" focused={focused} />,
+        }}
+      />
+      <Tab.Screen
+        name="Sea"
+        component={SeaScreen}
+        options={{
+          title: 'Deniz',
+          tabBarIcon: ({ focused }) => <TabIcon emoji="🌊" focused={focused} />,
         }}
       />
     </Tab.Navigator>
