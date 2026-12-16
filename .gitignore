@@ -30,3 +30,5 @@ ios/build/
 .DS_Store
 Thumbs.db
 tsconfig.tsbuildinfo
+android/app/.cxx/
+android/build-log.txt
