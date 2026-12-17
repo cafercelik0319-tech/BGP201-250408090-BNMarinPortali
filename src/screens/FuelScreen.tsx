@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import CustomButton from '../components/CustomButton';
 import FormField from '../components/FormField';
 import { PRESET_ROUTES } from '../constants/routes';
 import { FUEL_DISCLAIMER } from '../constants/texts';
 import { COLORS, FONT_SIZES, RADIUS, SPACING } from '../constants/theme';
+import { useAuth } from '../hooks/useAuth';
 import type { MainTabParamList } from '../navigation/types';
-import type { FuelFormErrors, FuelResult, FuelType } from '../types';
+import { addTrip } from '../services/trips';
+import type { FuelFormErrors, FuelInput, FuelResult, FuelType } from '../types';
 import { calculateFuel, FUEL_TYPE_LABELS } from '../utils/fuel';
 import { formatDuration, formatLiters, formatTl } from '../utils/format';
 import { validateFuelForm } from '../utils/validation';
@@ -15,6 +17,8 @@ import { validateFuelForm } from '../utils/validation';
 type Props = BottomTabScreenProps<MainTabParamList, 'Fuel'>;
 
 export default function FuelScreen({ route }: Props) {
+  const { user } = useAuth();
+  const [title, setTitle] = useState('');
   const [distance, setDistance] = useState('');
   const [speed, setSpeed] = useState('');
   const [horsePower, setHorsePower] = useState('');
@@ -22,6 +26,8 @@ export default function FuelScreen({ route }: Props) {
   const [fuelType, setFuelType] = useState<FuelType>('diesel');
   const [errors, setErrors] = useState<FuelFormErrors>({});
   const [result, setResult] = useState<FuelResult | null>(null);
+  const [lastInput, setLastInput] = useState<FuelInput | null>(null);
+  const [saving, setSaving] = useState(false);
 
   // Tekne detayindan gelindiyse hiz alanini otomatik doldurur.
   const incomingSpeed = route.params?.speedKnot;
@@ -39,9 +45,34 @@ export default function FuelScreen({ route }: Props) {
     setErrors(validation.errors);
     if (!validation.input) {
       setResult(null);
+      setLastInput(null);
       return;
     }
+    setLastInput(validation.input);
     setResult(calculateFuel(validation.input));
+  };
+
+  const handleSave = async () => {
+    if (!user || !result || !lastInput) {
+      return;
+    }
+    setSaving(true);
+    try {
+      await addTrip({
+        uid: user.uid,
+        title: title.trim() === '' ? 'Sefer' : title.trim(),
+        note: '',
+        ...lastInput,
+        liters: result.liters,
+        cost: result.cost,
+        durationMin: result.durationMin,
+      });
+      Alert.alert('Kaydedildi', 'Sefer "Seferlerim" sekmesine eklendi.');
+    } catch {
+      Alert.alert('Hata', 'Sefer kaydedilemedi. İnternet bağlantınızı kontrol edin.');
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -61,6 +92,12 @@ export default function FuelScreen({ route }: Props) {
         ))}
       </ScrollView>
 
+      <FormField
+        label="Sefer adı (kaydederken kullanılır)"
+        value={title}
+        onChangeText={setTitle}
+        placeholder="Örn. Hafta sonu Datça turu"
+      />
       <FormField
         label="Mesafe (deniz mili)"
         value={distance}
@@ -116,6 +153,14 @@ export default function FuelScreen({ route }: Props) {
           <Text style={styles.resultLine}>Toplam yakıt: {formatLiters(result.liters)}</Text>
           <Text style={styles.resultCost}>~ {formatTl(result.cost)}</Text>
           <Text style={styles.disclaimer}>{FUEL_DISCLAIMER}</Text>
+          <View style={styles.saveButton}>
+            <CustomButton
+              title="Seferi kaydet"
+              variant="secondary"
+              loading={saving}
+              onPress={handleSave}
+            />
+          </View>
         </View>
       ) : null}
     </ScrollView>
@@ -185,4 +230,5 @@ const styles = StyleSheet.create({
     marginVertical: SPACING.sm,
   },
   disclaimer: { fontSize: FONT_SIZES.small, color: COLORS.textMuted },
+  saveButton: { marginTop: SPACING.md },
 });
