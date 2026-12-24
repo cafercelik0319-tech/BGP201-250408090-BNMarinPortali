@@ -1,6 +1,7 @@
+
 import React, { useState } from 'react';
 import { Alert, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { launchImageLibrary } from 'react-native-image-picker';
+import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { CompositeScreenProps } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -27,24 +28,40 @@ export default function ProfileScreen({ navigation }: Props) {
     .map((id) => getBoatById(id))
     .filter((boat): boat is Boat => boat !== undefined);
 
-  // Galeriden fotograf secer (bonus: galeri kullanimi ve hata/izin yonetimi).
+  // Galeriden fotoğraf seçme
   const pickPhoto = async () => {
-    const response = await launchImageLibrary({ mediaType: 'photo', selectionLimit: 1 });
-    if (response.didCancel) {
-      return;
-    }
+    const response = await launchImageLibrary({
+      mediaType: 'photo',
+      selectionLimit: 1,
+    });
+
+    if (response.didCancel) return;
+
     if (response.errorCode) {
-      const message =
-        response.errorCode === 'permission'
-          ? 'Galeriye erişim izni verilmedi. Telefon ayarlarından izin verebilirsiniz.'
-          : 'Fotoğraf seçilemedi. Tekrar deneyin.';
-      Alert.alert('Fotoğraf seçilemedi', message);
+      Alert.alert('Fotoğraf seçilemedi', 'Galeriye erişilemedi. Tekrar deneyin.');
       return;
     }
+
     const uri = response.assets?.[0]?.uri;
-    if (uri) {
-      setPhotoUri(uri);
+    if (uri) setPhotoUri(uri);
+  };
+
+  // Kamerayla yeni fotoğraf çekme
+  const takePhoto = async () => {
+    const response = await launchCamera({
+      mediaType: 'photo',
+      cameraType: 'front',
+    });
+
+    if (response.didCancel) return;
+
+    if (response.errorCode) {
+      Alert.alert('Kamera açılamadı', 'Kamera kullanılamadı. Tekrar deneyin.');
+      return;
     }
+
+    const uri = response.assets?.[0]?.uri;
+    if (uri) setPhotoUri(uri);
   };
 
   const handleLogout = async () => {
@@ -65,14 +82,31 @@ export default function ProfileScreen({ navigation }: Props) {
             <Text style={styles.photoEmoji}>🚤</Text>
           </View>
         )}
+
         <Text style={styles.name}>{user?.displayName ?? 'Kaptan'}</Text>
         <Text style={styles.email}>{user?.email}</Text>
+
         <View style={styles.photoButton}>
-          <CustomButton title="Galeriden fotoğraf seç" variant="secondary" onPress={pickPhoto} />
+          <CustomButton
+            title="Galeriden fotoğraf seç"
+            variant="secondary"
+            onPress={pickPhoto}
+          />
+        </View>
+
+        <View style={styles.photoButton}>
+          <CustomButton
+            title="Kamerayla fotoğraf çek"
+            variant="secondary"
+            onPress={takePhoto}
+          />
         </View>
       </View>
 
-      <Text style={styles.sectionTitle}>Favori tekneler ({favoriteBoats.length})</Text>
+      <Text style={styles.sectionTitle}>
+        Favori tekneler ({favoriteBoats.length})
+      </Text>
+
       {favoriteBoats.length === 0 ? (
         <Text style={styles.empty}>
           Henüz favori yok. Katalogda bir teknenin detayına girip yıldız düğmesine basın.
@@ -82,7 +116,8 @@ export default function ProfileScreen({ navigation }: Props) {
           <Text
             key={boat.id}
             style={styles.favorite}
-            onPress={() => navigation.navigate('BoatDetail', { boatId: boat.id })}>
+            onPress={() => navigation.navigate('BoatDetail', { boatId: boat.id })}
+          >
             ★ {boat.brand} {boat.series} {boat.model}
           </Text>
         ))
