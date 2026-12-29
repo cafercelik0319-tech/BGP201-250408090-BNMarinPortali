@@ -1,5 +1,3 @@
-// Tum renkler, bosluklar ve yazi boyutlari buradan alinir (yonerge 3.3).
-
 export const COLORS = {
   primary: '#0B3C5D',
   accent: '#1AA6B7',

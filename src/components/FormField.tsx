@@ -8,7 +8,6 @@ export interface FormFieldProps extends TextInputProps {
   error?: string | null;
 }
 
-/** Etiketli giris kutusu; hatali girisi kirmizi cerceve ve mesajla gosterir. */
 export default function FormField({ label, error, style, ...inputProps }: FormFieldProps) {
   return (
     <View style={styles.container}>

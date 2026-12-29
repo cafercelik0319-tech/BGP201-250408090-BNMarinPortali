@@ -1,7 +1,5 @@
 import type { Boat } from '../types';
 
-// Bu dosya bnmarin.com.tr katalogundaki yachts.json verisinden uretilmistir.
-// Degerlerin bir kismi tahminidir (isEstimated: true).
 export const BOATS: Boat[] = [
   {"id": "fairline-targa-27", "brand": "Fairline", "country": "İngiltere", "series": "Targa", "model": "27", "lengthM": 8.6, "beamM": 3.1, "engine": "2x Volvo Penta", "maxSpeedKnot": 30.0, "cabins": "≈ 1–2 kabin (Tahmini)", "draft": "≈ 0.6–0.9 m (Tahmini)", "isEstimated": true, "sourceUrl": null},
   {"id": "fairline-targa-33", "brand": "Fairline", "country": "İngiltere", "series": "Targa", "model": "33", "lengthM": 10.4, "beamM": 3.4, "engine": "2x Volvo Penta", "maxSpeedKnot": 31.0, "cabins": "≈ 2 kabin (Tahmini)", "draft": "≈ 0.7–1.0 m (Tahmini)", "isEstimated": true, "sourceUrl": null},

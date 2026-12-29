@@ -29,7 +29,6 @@ export default function FuelScreen({ route }: Props) {
   const [lastInput, setLastInput] = useState<FuelInput | null>(null);
   const [saving, setSaving] = useState(false);
 
-  // Tekne detayindan gelindiyse hiz alanini otomatik doldurur.
   const incomingSpeed = route.params?.speedKnot;
   useEffect(() => {
     if (incomingSpeed !== undefined) {

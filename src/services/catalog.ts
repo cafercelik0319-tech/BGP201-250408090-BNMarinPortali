@@ -11,13 +11,11 @@ export function getBoatById(id: string): Boat | undefined {
   return BOATS.find((boat) => boat.id === id);
 }
 
-/** Katalogdaki ulkeleri alfabetik ve tekrarsiz dondurur. */
 export function getCountries(): string[] {
   const unique = Array.from(new Set(BOATS.map((boat) => boat.country)));
   return unique.sort((a, b) => a.localeCompare(b, 'tr'));
 }
 
-/** Arama metni (marka, seri, model, motor) ve ulke filtresini uygular. */
 export function filterBoats(
   boats: Boat[],
   query: string,
@@ -39,7 +37,6 @@ export function filterBoats(
   });
 }
 
-/** Tekneleri marka basligi altinda gruplar (SectionList icin). */
 export function groupByBrand(boats: Boat[]): BoatSection[] {
   const groups = new Map<string, Boat[]>();
   boats.forEach((boat) => {

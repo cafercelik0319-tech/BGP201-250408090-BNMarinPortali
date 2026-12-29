@@ -5,7 +5,6 @@ export interface SeaStateInfo {
   color: string;
 }
 
-/** Dalga yuksekligine gore basit seyir yorumu (bilgilendirme amaclidir). */
 export function describeSeaState(waveHeightM: number | null): SeaStateInfo {
   if (waveHeightM === null) {
     return { label: 'Veri yok', color: COLORS.textMuted };

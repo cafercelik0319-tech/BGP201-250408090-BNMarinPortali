@@ -15,7 +15,6 @@ import type { FuelType, Trip, TripInput } from '../types';
 
 const TRIPS_COLLECTION = 'trips';
 
-/** Firestore belgesinin sakladigi alanlar. */
 interface TripDocument {
   uid: string;
   title: string;
@@ -31,7 +30,6 @@ interface TripDocument {
   createdAt: Timestamp | null;
 }
 
-/** CREATE: yeni sefer ekler. */
 export async function addTrip(input: TripInput): Promise<void> {
   await addDoc(collection(db, TRIPS_COLLECTION), {
     ...input,
@@ -39,9 +37,7 @@ export async function addTrip(input: TripInput): Promise<void> {
   });
 }
 
-/** READ: kullanicinin seferlerini en yeniden eskiye listeler. */
 export async function getTrips(uid: string): Promise<Trip[]> {
-  // Tek alanli sorgu: ek Firestore indeksi gerektirmez. Siralama telefonda yapilir.
   const tripsQuery = query(collection(db, TRIPS_COLLECTION), where('uid', '==', uid));
   const snapshot = await getDocs(tripsQuery);
 
@@ -67,7 +63,6 @@ export async function getTrips(uid: string): Promise<Trip[]> {
   return trips.sort((a, b) => b.createdAt - a.createdAt);
 }
 
-/** UPDATE: seferin baslik ve notunu gunceller. */
 export async function updateTrip(
   id: string,
   changes: { title: string; note: string },
@@ -75,7 +70,6 @@ export async function updateTrip(
   await updateDoc(doc(db, TRIPS_COLLECTION, id), changes);
 }
 
-/** DELETE: seferi siler. */
 export async function deleteTrip(id: string): Promise<void> {
   await deleteDoc(doc(db, TRIPS_COLLECTION, id));
 }

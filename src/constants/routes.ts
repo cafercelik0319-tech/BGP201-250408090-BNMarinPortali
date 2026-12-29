@@ -5,7 +5,6 @@ export interface PresetRoute {
   distanceNm: number;
 }
 
-// bnmarin.com.tr yakit hesaplayicisindaki hazir rotalar.
 export const PRESET_ROUTES: PresetRoute[] = [
   { label: 'Bodrum - Göcek', distanceNm: 85 },
   { label: 'Marmaris - Göcek', distanceNm: 45 },
@@ -14,7 +13,6 @@ export const PRESET_ROUTES: PresetRoute[] = [
   { label: 'Bodrum - Datça', distanceNm: 25 },
 ];
 
-// Deniz durumu ekrani icin (yaklasik deniz koordinatlari).
 export const MARINAS: Marina[] = [
   { id: 'bodrum', name: 'Bodrum', latitude: 37.0, longitude: 27.3 },
   { id: 'gocek', name: 'Göcek', latitude: 36.7, longitude: 28.95 },

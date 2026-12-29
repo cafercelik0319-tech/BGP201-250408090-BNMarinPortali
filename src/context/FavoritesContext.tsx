@@ -15,7 +15,6 @@ interface FavoritesContextValue {
 
 const FavoritesContext = createContext<FavoritesContextValue | undefined>(undefined);
 
-/** Favori tekneleri tum ekranlar arasinda paylasir (useState + useContext). */
 export function FavoritesProvider({ children }: { children: ReactNode }) {
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
 

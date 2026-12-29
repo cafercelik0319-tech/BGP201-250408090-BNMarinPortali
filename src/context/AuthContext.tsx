@@ -11,7 +11,6 @@ export interface AuthContextValue {
 
 export const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-/** Giris yapmis kullaniciyi tum uygulamaya saglar. */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AppUser | null>(null);
   const [initializing, setInitializing] = useState(true);
@@ -24,7 +23,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return unsubscribe;
   }, []);
 
-  // Kayit sonrasi displayName guncellenince kullaniciyi yeniden okur.
   const refreshUser = useCallback(() => {
     const current = getCurrentAppUser();
     setUser(current ? { ...current } : null);

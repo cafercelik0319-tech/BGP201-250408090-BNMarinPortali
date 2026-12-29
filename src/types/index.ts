@@ -1,6 +1,3 @@
-// Uygulamanin tum veri modelleri burada tutulur (yonerge 3.3: any kullanilmaz).
-
-/** Katalogdaki bir tekne modeli (yachts.json'dan donusturulmustur). */
 export interface Boat {
   id: string;
   brand: string;
@@ -17,7 +14,6 @@ export interface Boat {
   sourceUrl: string | null;
 }
 
-/** Markaya gore gruplanmis liste icin (SectionList). */
 export interface BoatSection {
   title: string;
   data: Boat[];
@@ -25,7 +21,6 @@ export interface BoatSection {
 
 export type FuelType = 'diesel' | 'petrol';
 
-/** Yakit formundaki ham (metin) degerler. */
 export interface FuelFormValues {
   distance: string;
   speed: string;
@@ -35,7 +30,6 @@ export interface FuelFormValues {
 
 export type FuelFormErrors = Partial<Record<keyof FuelFormValues, string>>;
 
-/** Dogrulanmis, sayiya cevrilmis hesap girdisi. */
 export interface FuelInput {
   distanceNm: number;
   speedKnot: number;
@@ -50,7 +44,6 @@ export interface FuelResult {
   cost: number;
 }
 
-/** Firestore'da saklanan kayitli sefer. */
 export interface Trip {
   id: string;
   uid: string;
@@ -91,7 +84,6 @@ export interface SeaConditions {
   temperatureC: number | null;
 }
 
-/** Open-Meteo Marine API yaniti (kullandigimiz alanlar). */
 export interface MarineApiResponse {
   current?: {
     time: string;
@@ -101,7 +93,6 @@ export interface MarineApiResponse {
   };
 }
 
-/** Open-Meteo Forecast API yaniti (kullandigimiz alanlar). */
 export interface ForecastApiResponse {
   current?: {
     time: string;

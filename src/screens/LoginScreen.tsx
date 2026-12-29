@@ -30,7 +30,6 @@ export default function LoginScreen({ navigation }: Props) {
     setLoading(true);
     try {
       await loginUser(email, password);
-      // Basarili giristen sonra AuthContext kullaniciyi gunceller; yonlendirme otomatiktir.
     } catch (error) {
       setFormError(getAuthErrorMessage(error));
       setLoading(false);

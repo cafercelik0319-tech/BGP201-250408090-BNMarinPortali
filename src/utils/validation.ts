@@ -2,7 +2,6 @@ import type { FuelFormErrors, FuelFormValues, FuelInput, FuelType } from '../typ
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** "12,5" ve "12.5" yazimlarini sayiya cevirir; gecersizse NaN doner. */
 export function parseDecimal(raw: string): number {
   const cleaned = raw.trim().replace(',', '.');
   if (cleaned === '') {
@@ -38,7 +37,6 @@ export function validateName(value: string): string | null {
   return null;
 }
 
-/** Pozitif sayi kontrolu; hata varsa mesaj, yoksa null doner. */
 export function validatePositiveNumber(
   raw: string,
   label: string,
@@ -62,7 +60,6 @@ export interface FuelValidation {
   input: FuelInput | null;
 }
 
-/** Yakit formunun tum alanlarini dogrular; hata yoksa sayisal girdiyi dondurur. */
 export function validateFuelForm(
   values: FuelFormValues,
   fuelType: FuelType,

@@ -5,7 +5,6 @@ import type {
   SeaConditions,
 } from '../types';
 
-// Open-Meteo: ucretsiz, API anahtari gerektirmeyen hava ve deniz durumu servisi.
 const MARINE_API_URL = 'https://marine-api.open-meteo.com/v1/marine';
 const FORECAST_API_URL = 'https://api.open-meteo.com/v1/forecast';
 
@@ -22,7 +21,6 @@ async function fetchJson<T>(url: string): Promise<T> {
   return (await response.json()) as T;
 }
 
-/** Secilen noktanin dalga, ruzgar ve sicaklik bilgisini getirir. */
 export async function fetchSeaConditions(marina: Marina): Promise<SeaConditions> {
   const position = `latitude=${marina.latitude}&longitude=${marina.longitude}&timezone=auto`;
   const marineUrl = `${MARINE_API_URL}?${position}&current=wave_height,wave_direction,wave_period`;

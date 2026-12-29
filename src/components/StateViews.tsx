@@ -3,7 +3,6 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import CustomButton from './CustomButton';
 import { COLORS, FONT_SIZES, SPACING } from '../constants/theme';
 
-/** Yukleniyor durumu. */
 export function LoadingView({ message = 'Yükleniyor...' }: { message?: string }) {
   return (
     <View style={styles.center}>
@@ -13,7 +12,6 @@ export function LoadingView({ message = 'Yükleniyor...' }: { message?: string }
   );
 }
 
-/** Bos liste durumu. */
 export function EmptyState({ title, message }: { title: string; message?: string }) {
   return (
     <View style={styles.center}>
@@ -24,7 +22,6 @@ export function EmptyState({ title, message }: { title: string; message?: string
   );
 }
 
-/** Hata durumu; istenirse "Tekrar dene" dugmesi gosterir. */
 export function ErrorState({
   message,
   onRetry,

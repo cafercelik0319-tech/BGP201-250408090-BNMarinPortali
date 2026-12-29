@@ -48,7 +48,6 @@ export default function TripsScreen({ navigation }: Props) {
     [user],
   );
 
-  // Ekran her odaklandiginda (duzenleme sonrasi dahil) liste yenilenir.
   useFocusEffect(
     useCallback(() => {
       loadTrips(false);

@@ -13,7 +13,6 @@ export default function SeaScreen() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Hizli bolge degisiminde eski istegin yeni sonucu ezmesini engeller.
   const requestId = useRef(0);
 
   const load = useCallback(async (target: Marina, isRefresh: boolean) => {

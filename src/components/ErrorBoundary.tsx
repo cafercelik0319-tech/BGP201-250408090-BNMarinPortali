@@ -10,7 +10,6 @@ interface ErrorBoundaryState {
   hasError: boolean;
 }
 
-/** Beklenmeyen bir cokmede beyaz ekran yerine hata ekrani gosterir. */
 export default class ErrorBoundary extends Component<
   ErrorBoundaryProps,
   ErrorBoundaryState

@@ -41,7 +41,6 @@ export async function logoutUser(): Promise<void> {
   await signOut(auth);
 }
 
-/** Firebase hata kodlarini Turkce, anlasilir mesaja cevirir. */
 export function getAuthErrorMessage(error: unknown): string {
   const code =
     typeof error === 'object' && error !== null && 'code' in error

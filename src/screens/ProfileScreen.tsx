@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Alert, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
@@ -28,7 +27,6 @@ export default function ProfileScreen({ navigation }: Props) {
     .map((id) => getBoatById(id))
     .filter((boat): boat is Boat => boat !== undefined);
 
-  // Galeriden fotoğraf seçme
   const pickPhoto = async () => {
     const response = await launchImageLibrary({
       mediaType: 'photo',
@@ -46,7 +44,6 @@ export default function ProfileScreen({ navigation }: Props) {
     if (uri) setPhotoUri(uri);
   };
 
-  // Kamerayla yeni fotoğraf çekme
   const takePhoto = async () => {
     const response = await launchCamera({
       mediaType: 'photo',
