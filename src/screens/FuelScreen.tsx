@@ -81,12 +81,12 @@ export default function FuelScreen({ route }: Props) {
       keyboardShouldPersistTaps="handled">
       <Text style={styles.sectionTitle}>Hazır rota</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.routes}>
-        {PRESET_ROUTES.map((route_) => (
+        {PRESET_ROUTES.map((preset) => (
           <Text
-            key={route_.label}
+            key={preset.label}
             style={styles.chip}
-            onPress={() => setDistance(String(route_.distanceNm))}>
-            {route_.label} ({route_.distanceNm} NM)
+            onPress={() => setDistance(String(preset.distanceNm))}>
+            {preset.label} ({preset.distanceNm} NM)
           </Text>
         ))}
       </ScrollView>

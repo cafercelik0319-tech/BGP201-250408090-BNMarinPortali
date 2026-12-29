@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     padding: SPACING.lg,
     backgroundColor: COLORS.background,
   },
-  emoji: { fontSize: 40, marginBottom: SPACING.sm },
+  emoji: { fontSize: FONT_SIZES.emoji, marginBottom: SPACING.sm },
   title: {
     fontSize: FONT_SIZES.title,
     fontWeight: '700',

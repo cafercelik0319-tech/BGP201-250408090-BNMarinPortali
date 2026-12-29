@@ -21,6 +21,8 @@ export const SPACING = {
 } as const;
 
 export const FONT_SIZES = {
+  icon: 22,
+  emoji: 40,
   small: 12,
   body: 14,
   subtitle: 16,

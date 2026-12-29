@@ -1,5 +1,15 @@
 import React, { useState } from 'react';
-import { Alert, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  Alert,
+  Image,
+  Linking,
+  PermissionsAndroid,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { CompositeScreenProps } from '@react-navigation/native';
@@ -44,7 +54,28 @@ export default function ProfileScreen({ navigation }: Props) {
     if (uri) setPhotoUri(uri);
   };
 
+  const requestCameraPermission = async () => {
+    if (Platform.OS !== 'android') {
+      return true;
+    }
+    const status = await PermissionsAndroid.request(
+      PermissionsAndroid.PERMISSIONS.CAMERA,
+    );
+    if (status === PermissionsAndroid.RESULTS.GRANTED) {
+      return true;
+    }
+    Alert.alert('Kamera izni gerekli', 'Fotoğraf çekmek için kamera iznini verin.', [
+      { text: 'Vazgeç', style: 'cancel' },
+      { text: 'Ayarları aç', onPress: () => Linking.openSettings() },
+    ]);
+    return false;
+  };
+
   const takePhoto = async () => {
+    if (!(await requestCameraPermission())) {
+      return;
+    }
+
     const response = await launchCamera({
       mediaType: 'photo',
       cameraType: 'front',
@@ -139,7 +170,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
   },
-  photoEmoji: { fontSize: 40 },
+  photoEmoji: { fontSize: FONT_SIZES.emoji },
   name: {
     marginTop: SPACING.sm,
     fontSize: FONT_SIZES.title,
