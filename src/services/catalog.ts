@@ -33,7 +33,7 @@ export function filterBoats(
       `${boat.brand} ${boat.series} ${boat.model} ${boat.engine}`.toLocaleLowerCase(
         'tr-TR',
       );
-    return searchText.includes(normalizedQuery);
+    return normalizedQuery.split(' ').every((word) => searchText.includes(word));
   });
 }
 
