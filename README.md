@@ -78,8 +78,11 @@ docs/           Firebase rehberi, sunum notları, demo senaryosu, ekran görünt
 
 [BN MARİN Portalı – Uygulama Tanıtım Videosu](docs/demo.mp4)
 
+## H11 notu
+H11 (listeler, arama, SectionList ile gruplama) ve H12 çalışmaları aynı commit'te yüklenmiştir: `3f397e1`, 18 Aralık 2026. Commit mesajında yalnızca H12 yazılmıştır.
+
 ## Yapay zekâ kullanım beyanı
-Bu projenin geliştirilmesinde yapay zekâ aracı olarak **Claude (Anthropic)** kullanılmıştır. Claude; proje iskeletinin, ekranların ve servis dosyalarının yazılmasında, Firebase kurulum rehberinin ve sunum notlarının hazırlanmasında yardımcı olmuştur. Proje fikri, kendi web sitemin veri ve içeriği bana aittir. Kodu inceledim, çalıştırdım ve sunumda her dosyayı açıklayacağım.
+Bu projenin geliştirilmesinde yapay zekâ aracı olarak **Claude (Anthropic)** kullanılmıştır. Claude; proje iskeletinin, ekranların ve servis dosyalarının yazılmasında, Firebase kurulum rehberinin ve sunum notlarının hazırlanmasında yardımcı olmuştur. Proje fikri, kendi web sitemin veri ve içeriği bana aittir. Kodu inceledim, çalıştırdım ve sunumda dosyaları açıklamaya çalışacağım.
 
 ## Lisans ve veri notu
 Katalogdaki tahmini (≈) değerler üretici teknik föyü yerine geçmez. Yakıt hesabı tahminidir.
